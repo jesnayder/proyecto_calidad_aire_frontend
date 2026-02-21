@@ -1,0 +1,504 @@
+/* Estilos principales de la aplicación */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.app-header {
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  text-align: center;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.app-header .subtitle {
+  margin: 0.5rem 0 0 0;
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Contenedor para mostrar la leyenda AQI y el análisis IA lado a lado */
+
+.leyenda-aqi-row {
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch; /* asegurar igual altura */
+  margin-top: 1.5rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.leyenda-aqi-row > .leyenda-aqi,
+.leyenda-aqi-row > .ai-analisis {
+  flex: 1 1 420px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.leyenda-aqi-row .leyenda-aqi {
+  padding: 1.25rem;
+}
+
+.ai-analisis {
+  border-radius: 10px;
+  padding: 0; /* inner padding handled by children */
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+  /* Divider visual: left border to separate from legend (más visible) */
+  border-left: 2px solid rgba(59, 55, 104, 0.12);
+  padding-left: 0.9rem;
+  /* sombra sutil para enfatizar separación */
+  box-shadow: -6px 0 12px rgba(59,55,104,0.03);
+}
+
+.ai-analisis-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, rgba(102,126,234,0.06), rgba(118,75,162,0.03));
+}
+
+.ai-analisis-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #2b2a4a;
+  font-weight: 700;
+}
+
+.ai-analisis-body {
+  padding: 1rem 1.25rem 1.35rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.ai-analisis-body p {
+  margin: 0;
+  color: #333;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.ai-analisis h3 {
+  margin: 0 0 0.75rem 0;
+  color: #333;
+  font-size: 1.05rem;
+}
+
+.ai-analisis p {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Botón para mostrar/ocultar análisis IA */
+.ai-analisis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* botón eliminado: estilos relacionados removidos */
+
+/* Selector de ciudad */
+.seccion-selector {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.label-ciudad {
+  font-weight: 600;
+  color: #333;
+  font-size: 1.05rem;
+}
+
+.select-ciudad {
+  padding: 0.75rem 1rem;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: white;
+  color: #333;
+  transition: all 0.3s ease;
+  min-width: 250px;
+}
+
+.select-ciudad:hover {
+  border-color: #764ba2;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.select-ciudad:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.select-ciudad:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Estados de carga y error */
+.mensaje-cargando,
+.mensaje-error {
+  background-color: white;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.mensaje-cargando {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+}
+
+.mensaje-cargando p {
+  font-size: 1.2rem;
+  color: #667eea;
+  font-weight: 500;
+  margin: 1rem 0;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 1rem auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.mensaje-error {
+  background-color: #ffe0e0;
+  border-left: 4px solid #ff6b6b;
+}
+
+.mensaje-error p {
+  color: #d92e2e;
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.mensaje-error details {
+  text-align: left;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(217, 46, 46, 0.2);
+}
+
+.mensaje-error summary {
+  cursor: pointer;
+  color: #b81a1a;
+  font-weight: 500;
+  user-select: none;
+}
+
+.mensaje-error summary:hover {
+  text-decoration: underline;
+}
+
+.mensaje-error code {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #b81a1a;
+}
+
+/* Contenido principal */
+.contenido {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.seccion-descripcion,
+.seccion-grafica {
+  background-color: white;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.seccion-descripcion h2,
+.seccion-grafica h2 {
+  color: #667eea;
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 0.5rem;
+}
+
+.seccion-descripcion p {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 1rem 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.grafica-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+  min-height: 300px;
+}
+
+/* Asegurar que las filas de leyenda y análisis ocupen la misma altura */
+.grafica-container .leyenda-aqi-row {
+  align-items: stretch;
+  min-height: 220px; /* altura mínima coherente con la gráfica */
+}
+
+.leyenda-aqi-row > .leyenda-aqi,
+.leyenda-aqi-row > .ai-analisis {
+  height: 100%;
+}
+
+/* Contenedor del canvas para controlar altura y separación */
+.chart-wrap {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.6rem 1rem;
+}
+
+/* Línea divisoria horizontal entre gráfica y paneles */
+.grafica-divider {
+  width: 100%;
+  max-width: 980px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.06), rgba(102,126,234,0.08), rgba(0,0,0,0.06));
+  margin: 0.6rem 0;
+  border-radius: 1px;
+}
+
+/* Asegurar que ambos paneles tengan exactamente la misma altura */
+.leyenda-aqi-row {
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 980px;
+}
+
+.leyenda-aqi-row > .leyenda-aqi,
+.leyenda-aqi-row > .ai-analisis {
+  flex: 1 1 420px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  height: auto; /* altura automática para ajustar contenido */
+}
+
+.grafica-container canvas {
+  max-width: 100%;
+}
+
+.grafica-info {
+  color: #999;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.sin-datos {
+  color: #999;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+}
+
+/* Footer */
+.app-footer {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .app-header .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+
+  .seccion-descripcion,
+  .seccion-grafica,
+  .seccion-selector {
+    padding: 1.5rem;
+  }
+
+  .mensaje-cargando,
+  .mensaje-error {
+    padding: 1.5rem;
+  }
+
+  .grafica-container {
+    min-height: 250px;
+  }
+
+  .seccion-selector {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .leyenda-aqi-row {
+    flex-direction: column;
+  }
+
+  .select-ciudad {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .label-ciudad {
+    text-align: center;
+  }
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Leyenda de AQI */
+.leyenda-aqi {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.leyenda-aqi h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.items-leyenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.item-leyenda {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 120px;
+}
+
+.color-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.item-leyenda span {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
